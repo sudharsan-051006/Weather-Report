@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather Report</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #000000, #ffffff);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ffffff;
+            font-size: 3em;
+            margin-bottom: 40px;
+        }
+
+        form {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        input[type="text"] {
+            padding: 12px 18px;
+            width: 300px;
+            font-size: 16px;
+            border-radius: 20px;
+            border: 1px solid #ccc;
+            outline: none;
+            transition: all 0.3s ease-in-out;
+        }
+
+        input[type="text"]:focus {
+            border-color: #010101;
+            box-shadow: 0 0 8px #00000088;
+        }
+
+        input[type="submit"] {
+            padding: 12px 24px;
+            font-size: 16px;
+            background: linear-gradient(to right, #7d7d7d, #7f7d7d);
+            color: rgb(0, 0, 0);
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.3s ease-in-out;
+            margin-left: 10px;
+        }
+
+        input[type="submit"]:hover {
+            background: linear-gradient(to right, #5c5a5a, #f5f5f5);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: #000000dd;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 16px 10px;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        th {
+            background-color: #000000;
+            color: white;
+            font-weight: 600;
+            font-size: 1em;
+        }
+
+        td {
+            font-size: 0.95em;
+            color: #ffffff;
+        }
+
+        tr:nth-child(even) {
+            background-color: #000000;
+        }
+
+        tr:hover {
+            background-color: #000000;
+            transition: background 0.2s ease-in-out;
+        }
+
+        @media (max-width: 768px) {
+            table, tr, th, td {
+                font-size: 0.8em;
+            }
+
+            input[type="text"] {
+                width: 80%;
+            }
+        }
+/* Slide-in animation for the table */
+@keyframes slideInFromLeft {
+    0% {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+table {
+    /* existing styles... */
+    animation: slideInFromLeft 1s ease-out forwards;
+    opacity: 0; /* starts hidden */
+    transform: translateX(-100%);
+}
+
+    </style>
+</head>
+<body>
+    <h1>Weather Forecast</h1>
+    <form method="get">
+        <input type="text" name="city" placeholder="Enter city name" required>
+        <input type="date" name="start_date" required>
+        <input type="date" name="end_date" required>
+        <input type="submit" value="Get Weather">
+    </form>
+    
+
+    {% if data %}
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>City</th>
+            <th>Temp</th>
+            <th>Max</th>
+            <th>Min</th>
+            <th>Humidity</th>
+            <th>Dew</th>
+            <th>Precip</th>
+            <th>Conditions</th>
+            <th>Sunrise</th>
+            <th>Sunset</th>
+        </tr>
+        {% for row in data %}
+        <tr>
+            <td>{{ row.datetime }}</td>
+            <td>{{ row.name }}</td>
+            <td>{{ row.temp }}°C</td>
+            <td>{{ row.tempmax }}°C</td>
+            <td>{{ row.tempmin }}°C</td>
+            <td>{{ row.humidity }}%</td>
+            <td>{{ row.dew }}</td>
+            <td>{{ row.preciptype }}</td>
+            <td>{{ row.conditions }}</td>
+            <td>{{ row.sunrise }}</td>
+            <td>{{ row.sunset }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% endif %}
+</body>
+</html>
